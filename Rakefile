@@ -50,3 +50,38 @@ namespace :npm do
     end
   end
 end
+
+# ---------------------------------------------------------------------------
+# Vendored SweetAlert2
+# ---------------------------------------------------------------------------
+# Refreshes every file already under vendor/ from the npm tarball, so a bump
+# can't leave one file behind (0.5.3 shipped a 11.26.24 themes/minimal.css).
+SA2_VENDOR_ROOTS = %w[vendor/javascript/sweetalert2 vendor/stylesheets/sweetalert2].freeze
+
+namespace :sweetalert2 do
+  desc "Re-vendor SweetAlert2 from npm, e.g. rake sweetalert2:vendor[11.26.28] (default: latest)"
+  task :vendor, [:version] do |_t, args|
+    require "tmpdir"
+    version = args[:version] || `npm view sweetalert2 version`.strip
+    abort("no sweetalert2 version") if version.empty?
+
+    Dir.mktmpdir do |tmp|
+      fetched = system("npm", "pack", "--silent", "sweetalert2@#{version}", chdir: tmp, out: File::NULL) &&
+                system("tar", "xzf", "sweetalert2-#{version}.tgz", chdir: tmp)
+      abort("could not fetch sweetalert2@#{version}") unless fetched
+
+      SA2_VENDOR_ROOTS.each do |root|
+        Dir.glob("#{root}/**/*").select { |f| File.file?(f) }.each do |dest|
+          rel = dest.delete_prefix("#{root}/")
+          src = ["#{tmp}/package/dist/#{rel}", "#{tmp}/package/#{rel}"].find { |f| File.exist?(f) }
+          abort("sweetalert2@#{version} has no #{rel}") unless src
+          FileUtils.cp(src, dest)
+        end
+      end
+    end
+
+    path = "lib/swal_rails/version.rb"
+    File.write(path, File.read(path).sub(/SWEETALERT2_VERSION = "[^"]*"/, %(SWEETALERT2_VERSION = "#{version}")))
+    puts "  sweetalert2 → #{version}"
+  end
+end

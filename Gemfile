@@ -19,7 +19,8 @@ gem "turbo-rails", "~> 2.0"
 group :development, :test do
   gem "appraisal", "~> 2.5"
   gem "capybara", "~> 3.40"
-  gem "cuprite", "~> 0.15"
+  # 1.0 needs Ruby >= 3.3: Bundler keeps 0.22 on Ruby 3.2, still supported by the gem.
+  gem "cuprite", ">= 0.15", "< 2"
   gem "puma", "~> 8.0"
   gem "rspec", "~> 3.12"
   gem "rspec-rails", "~> 8.0"
