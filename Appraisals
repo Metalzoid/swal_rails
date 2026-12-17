@@ -8,6 +8,9 @@
 # sprockets variant to avoid shipping both pipelines.
 
 appraise "rails-7-2" do
+  # json 3.0 dropped the quirks_mode: keyword ActiveSupport 7.2/8.0 still pass to
+  # JSON.generate, so every #to_json raises. Fixed in Rails 8.1.
+  gem "json", "< 3"
   gem "rails", "~> 7.2.2"
   gem "propshaft", "~> 0.9"
   gem "importmap-rails", "~> 2.0"
@@ -16,6 +19,9 @@ appraise "rails-7-2" do
 end
 
 appraise "rails-8-0" do
+  # json 3.0 dropped the quirks_mode: keyword ActiveSupport 7.2/8.0 still pass to
+  # JSON.generate, so every #to_json raises. Fixed in Rails 8.1.
+  gem "json", "< 3"
   gem "rails", "~> 8.0.0"
   gem "propshaft", "~> 1.0"
   gem "importmap-rails", "~> 2.0"
