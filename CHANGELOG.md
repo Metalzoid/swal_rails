@@ -18,6 +18,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     n'est plus sauté.
   swal_rails n'appelle aucune de ces API : seul le code applicatif qui les
   utilise directement voit la différence.
+- **Ruby 3.5 retiré du tableau de compatibilité et de la CI** — 3.5 n'est
+  jamais sortie en stable (renommée 4.0, déjà testée) ; seule existait
+  `3.5.0-preview1`, que setup-ruby ne fournit plus sur Ubuntu 26.04. Aucune
+  version de Ruby supportée ne change : toujours Ruby ≥ 3.2.
 
 ### Fixed
 - **Thème `minimal` : les icônes s'animaient de nouveau depuis 0.5.3** — le bump

@@ -105,7 +105,6 @@ Tested on every combination of Ruby and Rails listed below via the
 | Ruby 3.2|     ✅    |     ✅    |      ✅     |            ✅           |
 | Ruby 3.3|     ✅    |     ✅    |      ✅     |            ✅           |
 | Ruby 3.4|     ✅    |     ✅    |      ✅     |            ✅           |
-| Ruby 3.5|     ✅    |     ✅    |      ✅     |            ✅           |
 | Ruby 4.0|     —     |     ✅    |      ✅     |            ✅           |
 
 > **Requirements:** Ruby **≥ 3.2** (tested up to **4.0**), Rails **≥ 7.2** (tested up to **8.1.3**), Turbo recommended.
