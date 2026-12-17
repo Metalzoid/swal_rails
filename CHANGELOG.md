@@ -6,6 +6,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.5] - 2026-12-17
+
+### Changed
+- **SweetAlert2 11.26.25 → 11.26.28** — bump des assets vendorisés. Trois
+  correctifs upstream, aucun changement d'API ni de CSS de base :
+  - 11.26.26 : `Swal.increaseTimer()` sur un timer arrêté (`Swal.stopTimer()`)
+    ne relance plus l'animation de la barre de progression ;
+  - 11.26.27 : types TypeScript seulement, rien au runtime ;
+  - 11.26.28 : un handler `Swal.on()` enregistré juste après un `Swal.once()`
+    n'est plus sauté.
+  swal_rails n'appelle aucune de ces API : seul le code applicatif qui les
+  utilise directement voit la différence.
+
+### Fixed
+- **Thème `minimal` : les icônes s'animaient de nouveau depuis 0.5.3** — le bump
+  11.26.24 → 11.26.25 avait laissé `themes/minimal.css` en 11.26.24. Ce fichier
+  coupait les animations d'icônes via `--swal2-icon-animations`, variable que
+  SA2 a retirée du CSS de base en 11.26.25 : avec le thème `minimal`, les icônes
+  s'animaient alors que le thème les veut statiques. Le fichier est désormais
+  celui de SA2, qui les coupe par sélecteurs. Les autres thèmes étaient à jour.
+
+### Added
+- **`rake sweetalert2:vendor[VERSION]`** (dev) — re-vendorise SweetAlert2 depuis
+  npm en remplaçant *chaque* fichier déjà présent sous `vendor/`, et met à jour
+  `SWEETALERT2_VERSION`. Une spec vérifie que tous les builds JS vendorisés
+  portent la version épinglée.
+
 ## [0.5.4] - 2026-07-15
 
 ### Fixed
