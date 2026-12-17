@@ -5,6 +5,9 @@ on:
     branches: [main, master]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -12,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ruby: ['3.2', '3.3', '3.4', '3.5', '4.0']
+        ruby: ['3.2', '3.3', '3.4', '4.0']
         gemfile:
           - gemfiles/rails_7_2.gemfile
           - gemfiles/rails_8_0.gemfile
@@ -24,9 +27,6 @@ jobs:
             gemfile: gemfiles/rails_7_2.gemfile
     env:
       BUNDLE_GEMFILE: ${{ github.workspace }}/${{ matrix.gemfile }}
-      # Nokogiri ships precompiled native gems, but not for every Ruby.
-      # Force a source build when no matching binary exists (e.g. Ruby 3.5).
-      BUNDLE_FORCE_RUBY_PLATFORM: ${{ matrix.ruby == '3.5' && 'true' || '' }}
     steps:
       - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
@@ -61,6 +61,9 @@ jobs:
           bundler-cache: true
       - name: RuboCop
         run: bundle exec rubocop --no-server
+      # Release publishes npm/ as committed: it must match app/assets + VERSION.
+      - name: npm/ in sync
+        run: bundle exec rake npm:sync && git diff --exit-code -- npm/
 
   # Single aggregator for branch protection — require this one check
   # rather than every individual matrix job.
